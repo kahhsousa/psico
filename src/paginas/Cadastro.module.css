@@ -1,0 +1,159 @@
+/* Container principal da página */
+.conteiner {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--cor-azul) 0%,
+        var(--cor-azul1) 45%,
+        var(--cor-azul2) 100%
+    );
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Título principal */
+.titulo {
+    position: absolute;
+    top: 40px;
+    left: 60px;
+
+    font-family: var(--fonte-base);
+    font-size: var(--tamanho-logo1);
+    font-weight: 400;
+
+    color: var(--cor-branco);
+
+    z-index: 2;
+}
+
+/* Card */
+.card {
+    width: 450px;
+    padding: 50px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.30);
+
+    z-index: 2;
+}
+
+/* Subtítulo */
+.subtitulo {
+    color: var(--cor-branco);
+    font-family: var(--fonte-base1);
+    font-size: var(--tamanho-titulo);
+    font-weight: 400;
+
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Formulário */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Campos */
+.campo {
+    padding: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    outline: none;
+
+    font-family: var(--fonte-base1);
+    font-size: var(--tamanho-base1);
+
+    background-color: white;
+    color: var(--cor-preto);
+}
+
+.campo:focus {
+    box-shadow: 0 0 10px rgba(255,255,255,.4);
+}
+
+/* Botão */
+.botao {
+    margin-top: 10px;
+    padding: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    font-family: var(--fonte-base1);
+    font-size: var(--tamanho-base1);
+
+    color: var(--cor-preto);
+
+    background: linear-gradient(
+        90deg,
+        var(--cor-amarelo),
+        var(--cor-roxo1),
+        var(--cor-azul-kah)
+    );
+
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.botao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+/* Novo usuário */
+.novoUsuario {
+    width: 100%;
+    margin-top: 20px;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    font-family: var(--fonte-base1);
+    font-size: var(--tamanho-base1);
+
+    color: var(--cor-branco);
+
+    transition: .2s;
+}
+
+.novoUsuario:hover {
+    color: var(--cor-amarelo);
+}
+
+/* Ícones */
+.icone {
+    font-size: 1.1rem;
+}
+
+/* Mensagem de erro */
+.mensagem {
+    color: #ffbcbc;
+    font-size: var(--tamanho-pequeno);
+    font-family: var(--fonte-base1);
+}
