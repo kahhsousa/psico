@@ -15,7 +15,7 @@ import {
 const categorias: Categoria[] = [
   {
     id: 1,
-    nome: "Gratidão",
+    nome: "Depressão",
     classe: estilos.depressao,
     icone: <FaBrain size={22} />,
   },

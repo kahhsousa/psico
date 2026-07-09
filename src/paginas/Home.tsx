@@ -9,7 +9,7 @@ export function Home() {
         </h1>
 
         <p className={estilos.texto}>
-          Sua plataforma de apoio psicológico, acolhimento e informação.
+          Sua plata de apoio psicológico, acolhimento e informação.
         </p>
 
         <p className={estilos.texto}>
