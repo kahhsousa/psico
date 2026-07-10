@@ -1,0 +1,37 @@
+.gridContainer{
+    display: grid;
+
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 80px 1fr 60px;
+
+    grid-template-areas:
+        "menu cabecalho"
+        "menu conteudo"
+        "menu rodape";
+
+    height: 100vh;
+
+    overflow: hidden;
+}
+
+.menu{
+    grid-area: menu;
+}
+
+.cabecalho{
+    grid-area: cabecalho;
+}
+
+.conteudo{
+    grid-area: conteudo;
+
+    padding: 30px;
+
+    overflow-y: auto;
+
+    min-height: 0;
+}
+
+.rodape{
+    grid-area: rodape;
+}

@@ -35,6 +35,11 @@ export function Menu() {
         {
             rota: '/login',
             rotulo: 'Login'
+        },
+        {
+            rota:'/homeDiario',
+            rotulo:'Diario'
+
         }
     ]
 
