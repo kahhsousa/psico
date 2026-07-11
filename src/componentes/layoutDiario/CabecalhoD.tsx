@@ -1,12 +1,24 @@
 import estilos from './CabecalhoD.module.css'
+import logo from '../../assets/imagens/logoPsicoAcessivel.png'
+
 
 export function CabecalhoDiario (){
     return (
-    <main className={estilos.container}>
-      <section className={estilos.conteudo}>
-      </section>
+      <header className={estilos.container}>
 
-     
-    </main>
+            <div className={estilos.logoContainer}>
+
+                <img
+                    src={logo}
+                    alt="Logo Psico-Acessível"
+                    className={estilos.logo}
+                />
+
+                <span className={estilos.nome}>
+                    Diário Digital
+                </span>
+
+            </div>
+            </header>
   );
 }

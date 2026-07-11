@@ -5,33 +5,30 @@
     grid-template-rows: 80px 1fr 60px;
 
     grid-template-areas:
-        "menu cabecalho"
+        "cabecalho cabecalho"
         "menu conteudo"
         "menu rodape";
 
+    gap: 20px;
+
     height: 100vh;
 
-    overflow: hidden;
+    background: #f6f7fb;
 }
-
-.menu{
-    grid-area: menu;
-}
-
-.cabecalho{
+.cabecalho {
     grid-area: cabecalho;
+}
+
+.menu {
+    grid-area: menu;
+    overflow: hidden;
 }
 
 .conteudo{
     grid-area: conteudo;
 
-    padding: 30px;
-
     overflow-y: auto;
-
     min-height: 0;
-}
 
-.rodape{
-    grid-area: rodape;
+    padding: 0;
 }

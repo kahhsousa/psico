@@ -1,36 +1,73 @@
-.titulo{
-    color: #e67ae6;
-    font-size: var(--tamanho-titulo);
-}
-.menu{
+.container {
 
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    margin-top: 100px;
-    margin-left: 15px;
+    background-color: rgb(130, 53, 53);
+    border-right: 1px solid #c13535;
 }
 
-.item{
-    padding: 25px 25px;
-    border-radius: 15px;
-    color: blue;
+.menu {
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+
+    padding: 25px 15px;
+}
+
+.item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 16px 18px;
+
+    border-radius: 14px;
+
+    color: var(--cor-azul1);
+
     text-decoration: none;
-    font-size: var(--tamanho-pequeno);
 
-    transition:
-        background-color .2s ease,
-        color .2s ease,
-        transform .2s ease;
-
-
+    transition: .25s;
 }
+
+.item svg {
+
+    font-size: 22px;
+
+    flex-shrink: 0;
+}
+
 .item:hover {
-    background-color: #e67ae6;
-    color: #fff;
-    transform: translateY(-2px);
+
+    background-color: var(--cor-azul-kah);
+
+    color: white;
 }
+
 .ativo {
-    background-color: #f569f5;
-    color: #fff;
+
+    background-color: var(--menu-rodape);
+
+    color: white;
+}
+
+/* Item de voltar */
+
+.voltar {
+
+    margin-top: auto;
+
+    color: #d43b3b;
+}
+
+.voltar:hover{
+
+    background:#ffe7e7;
+
+    color:#d43b3b;
 }
