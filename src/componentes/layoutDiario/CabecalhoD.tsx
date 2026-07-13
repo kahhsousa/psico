@@ -1,24 +1,48 @@
-import estilos from './CabecalhoD.module.css'
-import logo from '../../assets/imagens/logoPsicoAcessivel.png'
+import estilos from "./CabecalhoD.module.css";
+
+import logo from "../../assets/imagens/logoPsicoAcessivel.png";
 
 
-export function CabecalhoDiario (){
+import { IoNotificationsOutline } from "react-icons/io5";
+import { IoChevronDown } from "react-icons/io5";
+
+export function CabecalhoDiario() {
     return (
-      <header className={estilos.container}>
+        <header className={estilos.container}>
 
+            {/* Lado esquerdo */}
             <div className={estilos.logoContainer}>
 
                 <img
                     src={logo}
-                    alt="Logo Psico-Acessível"
+                    alt="Logo"
                     className={estilos.logo}
                 />
 
-                <span className={estilos.nome}>
+                <h1 className={estilos.nome}>
                     Diário Digital
-                </span>
+                </h1>
 
             </div>
-            </header>
-  );
+
+            {/* Lado direito */}
+            <div className={estilos.usuario}>
+
+                <IoNotificationsOutline className={estilos.icone} />
+
+                <img
+                    alt="Usuário"
+                    className={estilos.foto}
+                />
+
+                <span className={estilos.nomeUsuario}>
+                    Karlene Sousa
+                </span>
+
+                <IoChevronDown className={estilos.seta} />
+
+            </div>
+
+        </header>
+    );
 }

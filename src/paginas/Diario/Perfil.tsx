@@ -2,25 +2,70 @@ import estilos from './Perfil.module.css'
 
 export function Perfil (){
     return (
-    <main className={estilos.container}>
-      <section className={estilos.conteudo}>
-        <h1 className={estilos.titulo}>
-          Bem-vindo(a) ao Psico-Acessível
-        </h1>
+ <main className={estilos.container}>
 
-        <p className={estilos.texto}>
-          Sua plata de apoio psicológico, e informação.
-        </p>
+    <div className={estilos.cabecalho}>
 
-        <p className={estilos.texto}>
-          Explore os recursos no menu e aproveite a experiência.
-        </p>
-         <div className={estilos.formaSuperior}></div>
-      <div className={estilos.formaInferior}></div>
+        <h1>Perfil</h1>
 
-      </section>
+        <p>Gerencie suas informações pessoais.</p>
 
-     
-    </main>
+    </div>
+
+    <div className={estilos.cardPerfil}>
+
+        <img />
+
+        <div>
+
+            <h2>Karlene Sousa</h2>
+
+            <p>Membro desde Julho de 2026</p>
+
+            <button>
+
+                Alterar Foto
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div className={estilos.card}>
+
+        <label>Nome Completo</label>
+
+        <input />
+
+        <label>Email</label>
+
+        <input />
+
+        <label>Data de nascimento</label>
+
+        <input type="date"/>
+
+        <label>Gênero</label>
+
+        <select>
+
+            <option>Feminino</option>
+
+            <option>Masculino</option>
+
+            <option>Prefiro não informar</option>
+
+        </select>
+
+    </div>
+
+    <button>
+
+        Salvar Alterações
+
+    </button>
+
+</main>
   );
 }

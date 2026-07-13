@@ -1,0 +1,208 @@
+.container{
+
+    width:99%;
+    height:95%;
+
+    margin:20px 0 15px 0;
+
+    background:var(--cor-branco);
+
+    border-radius:18px;
+
+    padding:35px;
+
+    overflow-y:auto;
+
+    box-sizing:border-box;
+}
+
+/* CABEÇALHO */
+
+.cabecalho{
+
+    margin-bottom:40px;
+}
+
+.cabecalho h1{
+
+    font-size:2rem;
+
+    color:var(--cor-azul-kah);
+
+    margin-bottom:8px;
+}
+
+.cabecalho p{
+
+    color:#777;
+}
+
+/* SEÇÕES */
+
+.secao{
+
+    margin-bottom:35px;
+}
+
+.secao h2{
+
+    color:#555;
+
+    margin-bottom:15px;
+
+    font-size:1rem;
+}
+
+/* CARD */
+
+.card{
+
+    background:white;
+
+    border:1px solid #ECECEC;
+
+    border-radius:15px;
+
+    overflow:hidden;
+}
+
+/* ITEM */
+
+.item{
+
+    width:100%;
+
+    background:white;
+
+    border:none;
+
+    border-bottom:1px solid #ECECEC;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 22px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.item:last-child{
+
+    border-bottom:none;
+}
+
+.item:hover{
+
+    background:#F8F7FD;
+}
+
+/* LADO ESQUERDO */
+
+.esquerda{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+}
+
+/* CÍRCULO DO ÍCONE */
+
+.iconeContainer{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+
+    background:#F2EDFF;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-shrink:0;
+}
+
+.icone{
+
+    font-size:24px;
+
+    color:var(--cor-azul-kah);
+}
+
+/* TEXTO */
+
+.esquerda h3{
+
+    font-size:1rem;
+
+    color:#333;
+
+    margin-bottom:5px;
+}
+
+.esquerda span{
+
+    color:#777;
+
+    font-size:.88rem;
+}
+
+/* SETA */
+
+.seta{
+
+    font-size:24px;
+
+    color:#AAA;
+}
+
+/* BOTÃO SAIR */
+
+.botaoSair{
+
+    width:50%;
+
+    height:55px;
+
+    margin:20px auto 0 auto;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#E53935;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.botaoSair:hover{
+
+    background:#C62828;
+}

@@ -1,30 +1,35 @@
+// Importa o arquivo de estilos CSS Modules
 import estilos from "./PrincipalD.module.css";
 
+// Importa os componentes que compõem o layout fixo
 import { MenuDiario } from "./MenuD";
 import { CabecalhoDiario } from "./CabecalhoD";
-import { RodapeDiario } from "./RodapeD";
+
+// Outlet renderiza a página correspondente à rota atual
 import { Outlet } from "react-router-dom";
 
 export function PrincipalDiario() {
     return (
+
+        // Container principal responsável pela estrutura da página
         <div className={estilos.gridContainer}>
 
-    <aside className={estilos.menu}>
-        <MenuDiario />
-    </aside>
+            {/* Menu lateral do Diário */}
+            <aside className={estilos.menu}>
+                <MenuDiario />
+            </aside>
 
-    <header className={estilos.cabecalho}>
-        <CabecalhoDiario />
-    </header>
+            {/* Cabeçalho fixo que ocupa toda a largura da tela */}
+            <header className={estilos.cabecalho}>
+                <CabecalhoDiario />
+            </header>
 
-    <main className={estilos.conteudo}>
-        <Outlet />
-    </main>
+            {/* Área onde as páginas serão carregadas */}
+            <main className={estilos.conteudo}>
+                <Outlet />
+            </main>
 
-    <footer className={estilos.rodape}>
-        <RodapeDiario />
-    </footer>
-
-</div>
+         
+        </div>
     );
 }
