@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import '../src/firebase/FirebaseConexao.tsx'
 import App from './App.tsx'
 import './global.css'
 

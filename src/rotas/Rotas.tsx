@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { Login } from '../paginas/Login'
 import { Biblioteca } from '../paginas/Biblioteca'
 import { Cadastro } from '../paginas/Cadastro'
 import {Home} from '../paginas/Home'
@@ -15,6 +14,8 @@ import { Humor } from '../paginas/Diario/Humor'
 import { Configuracoes } from '../paginas/Diario/Configuracoes'
 import { HomeDiario } from '../paginas/Diario/HomeD'
 import { Perfil } from '../paginas/Diario/Perfil'
+import Login2 from '../paginas/Login2'
+import Cadastro2 from '../paginas/Cadastro2'
 
 export function Rotas(){
     return(
@@ -22,8 +23,11 @@ export function Rotas(){
        <Routes>
 
     {/* Sem Layout */}
-    <Route path="/login" element={<Login />} />
+    <Route path="/login2" element={<Login2 />} />
     <Route path="/cadastro" element={<Cadastro />} />
+    <Route path="/cadastro2" element={<Cadastro2 />} />
+
+
 
      {/*Layout Diário*/}
     <Route element={<PrincipalDiario />}>

@@ -1,165 +1,238 @@
-/* Container principal da página */
-.conteiner {
-    min-height: 100vh;
+.container{
+    width:100%;
+    height:100vh;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background: linear-gradient(
-        135deg,
-        var(--cor-azul) 0%,
-        var(--cor-azul1) 45%,
-        var(--cor-azul2) 100%
-    );
-
-    position: relative;
-    overflow: hidden;
+    display:flex;
 }
 
-/* Título principal */
-.titulo {
-    position: absolute;
+.left{
+    width:50%;
+    height:100%;
 
-    top: 40px;
-    left: 60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
 
-    font-family: var(--fonte-base);
-    font-size: var(--tamanho-logo1);
-    font-weight: 400;
-
-    color: var(--cor-branco);
-
-    z-index: 2;
+    background:#282c34;
 }
 
-/* Card do formulário */
-.card {
-    width: 450px;
+.right{
+    width:50%;
+    height:100%;
 
-    padding: 50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
 
-    background: rgba(255, 255, 255, 0.08);
+    padding:80px;
 
-    backdrop-filter: blur(10px);
-
-    border-radius: 25px;
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-
-    z-index: 2;
+    background:#1a1a1a;
 }
 
-/* Subtítulo */
-.subtitulo {
-    font-family: var(--fonte-base1);
-    font-size: var(--tamanho-titulo);
-    font-weight: 400;
+.formContainer{
+    width:100%;
+    max-width:450px;
 
-    color: var(--cor-branco);
+    margin:0 auto;
 
-    margin-bottom: 30px;
+    display:flex;
+    flex-direction:column;
 }
 
-/* Formulário */
-.formulario {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.header{
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    margin-bottom:40px;
+
+    color:white;
 }
 
-/* Campos */
-.campo {
-    padding: 15px;
+.titulo{
+    font-size:2.25rem;
+    font-weight:bold;
 
-    border: none;
-    border-radius: 10px;
-
-    outline: none;
-
-    font-family: var(--fonte-base1);
-    font-size: var(--tamanho-base1);
-
-    color: var(--cor-preto);
-    background-color: #ffffff;
+    margin-bottom:10px;
 }
 
-.campo:focus {
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+.subtitulo{
+    font-size:1.125rem;
+
+    margin-bottom:16px;
 }
 
-/* Botão Entrar */
-.botao {
-    margin-top: 10px;
+.inputGroup{
+    width:100%;
 
-    padding: 15px;
+    display:flex;
+    flex-direction:column;
 
-    border: none;
-    border-radius: 10px;
-
-    cursor: pointer;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-
-    font-family: var(--fonte-base1);
-    font-size: var(--tamanho-base1);
-
-    color: var(--cor-preto);
-
-    background: linear-gradient(
-        90deg,
-        var(--cor-amarelo),
-        var(--cor-roxo1),
-        var(--cor-azul-kah)
-    );
-
-    transition: transform .2s ease, box-shadow .2s ease;
+    margin-bottom:24px;
 }
 
-.botao:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+.input{
+    width:100%;
+
+    padding:10px 0;
+
+    margin-bottom:16px;
+
+    background:transparent;
+
+    border:none;
+    border-bottom:1px solid #6b7280;
+
+    color:white;
+
+    outline:none;
+
+    transition:.3s;
 }
 
-/* Botão Novo Usuário */
-.novoUsuario {
-    width: 100%;
-
-    margin-top: 20px;
-
-    border: none;
-    background: transparent;
-
-    cursor: pointer;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-
-    font-family: var(--fonte-base1);
-    font-size: var(--tamanho-base1);
-
-    color: var(--cor-branco);
-
-    transition: color .2s ease;
+.input::placeholder{
+    color:#d1d5db;
 }
 
-.novoUsuario:hover {
-    color: var(--cor-amarelo);
+.input:focus{
+    border-bottom:1px solid white;
 }
 
-/* Ícones */
-.icone {
-    font-size: 1.1rem;
+.buttonContainer{
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    margin-bottom:16px;
 }
 
-/* Mensagens de erro */
-.mensagem {
-    color: #ffbcbc;
-    font-family: var(--fonte-base1);
-    font-size: var(--tamanho-pequeno);
+.botaoLogin{
+    width:100%;
+
+    padding:16px;
+
+    margin:8px 0;
+
+    background:transparent;
+
+    color:white;
+
+    border:1px solid white;
+    border-radius:8px;
+
+    font-weight:600;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.botaoLogin:hover{
+    background:white;
+    color:#1a1a1a;
+}
+
+.erro{
+    color:#ef4444;
+
+    margin-bottom:16px;
+}
+
+.divisor{
+    width:100%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+
+    padding:16px 0;
+}
+
+.linha{
+    width:100%;
+    height:1px;
+
+    background:#6b7280;
+}
+
+.textoDivisor{
+    position:absolute;
+
+    padding:0 8px;
+
+    background:#1a1a1a;
+
+    color:#6b7280;
+
+    font-size:1.125rem;
+}
+
+.botaoGoogle{
+    width:100%;
+
+    margin-top:28px;
+
+    padding:16px;
+
+    background:white;
+
+    color:black;
+
+    border:none;
+    border-radius:8px;
+
+    font-weight:600;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.botaoGoogle:hover{
+    background:#ececec;
+}
+
+.footer{
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin-top:40px;
+}
+
+.footer p{
+    color:#9ca3af;
+
+    font-size:.875rem;
+}
+
+.link{
+    margin-left:5px;
+
+    font-weight:600;
+}
+
+.link a{
+    color:white;
+
+    text-decoration:underline;
+}
+
+.link a:hover{
+    color:#d1d5db;
 }

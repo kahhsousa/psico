@@ -33,7 +33,7 @@ export function Menu() {
             rotulo: 'Sobre'
         },
         {
-            rota: '/login',
+            rota: '/login2',
             rotulo: 'Login'
         },
         {
