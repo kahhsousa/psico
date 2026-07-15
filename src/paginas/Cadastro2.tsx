@@ -1,165 +1,238 @@
 import { useState } from 'react';
-import estilos from './Cadastro2.module.css'
-import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword } from 'firebase/auth';
-import { useNavigate } from 'react-router-dom';
+import estilos from './Cadastro2.module.css';
+
+import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    createUserWithEmailAndPassword
+} from 'firebase/auth';
+
+import { Link, useNavigate } from 'react-router-dom';
 
 const Cadastro2 = () => {
-    // Initialize Firebase authentication and navigation
+
+    // Inicializa o Firebase Authentication
     const auth = getAuth();
+
+    // Hook responsável pela navegação entre páginas
     const navigate = useNavigate();
-    
-    // State variables for managing authentication state, email, password, confirm password, and error messages
+
+    // Estados da aplicação
     const [authing, setAuthing] = useState(false);
+
     const [email, setEmail] = useState('');
+
     const [password, setPassword] = useState('');
+
     const [confirmPassword, setConfirmPassword] = useState('');
+
     const [error, setError] = useState('');
 
-    // Function to handle sign-up with Google
+    // Cadastro utilizando a conta Google
     const signUpWithGoogle = async () => {
+
+        setError('');
         setAuthing(true);
-        
-        // Use Firebase to sign up with Google
-        signInWithPopup(auth, new GoogleAuthProvider())
-            .then(response => {
-                console.log(response.user.uid);
-                navigate('/');
-            })
-            .catch(error => {
-                console.log(error);
-                setAuthing(false);
-            });
+
+        try {
+
+            const response = await signInWithPopup(
+                auth,
+                new GoogleAuthProvider()
+            );
+
+            console.log(response.user.uid);
+
+            navigate('/');
+
+        } catch (error: any) {
+
+            console.log(error);
+
+            setError('Não foi possível realizar o cadastro com o Google.');
+
+        } finally {
+
+            setAuthing(false);
+
+        }
+
     };
 
-    // Function to handle sign-up with email and password
+    // Cadastro utilizando e-mail e senha
     const signUpWithEmail = async () => {
-        // Check if passwords match
+
+        setError('');
+
+        // Validação dos campos
+        if (
+            email.trim() === '' ||
+            password.trim() === '' ||
+            confirmPassword.trim() === ''
+        ) {
+            setError('Preencha todos os campos.');
+            return;
+        }
+
+        // Senha mínima
+        if (password.length < 6) {
+            setError('A senha deve possuir pelo menos 6 caracteres.');
+            return;
+        }
+
+        // Confirmação da senha
         if (password !== confirmPassword) {
-            setError('Passwords do not match');
+            setError('As senhas não coincidem.');
             return;
         }
 
         setAuthing(true);
-        setError('');
 
-        // Use Firebase to create a new user with email and password
-        createUserWithEmailAndPassword(auth, email, password)
-            .then(response => {
-                console.log(response.user.uid);
-                navigate('/');
-            })
-            .catch(error => {
-                console.log(error);
-                setError(error.message);
-                setAuthing(false);
-            });
+        try {
+
+            const response = await createUserWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            console.log(response.user.uid);
+
+            navigate('/');
+
+        } catch (error: any) {
+
+            console.log(error);
+
+            switch (error.code) {
+
+                case 'auth/email-already-in-use':
+                    setError('Este e-mail já está cadastrado.');
+                    break;
+
+                case 'auth/invalid-email':
+                    setError('E-mail inválido.');
+                    break;
+
+                case 'auth/weak-password':
+                    setError('A senha é muito fraca.');
+                    break;
+
+                default:
+                    setError('Erro ao realizar o cadastro.');
+
+            }
+
+        } finally {
+
+            setAuthing(false);
+
+        }
+
     };
 
     return (
-        <div className={estilos.container}>
 
-            {/* Lado esquerdo */}
-            <div className={estilos.left}></div>
+        <div className={estilos.conteiner}>
 
-            {/* Lado direito */}
-            <div className={estilos.right}>
+            <div className={estilos.formContainer}>
 
-                <div className={estilos.formContainer}>
+                {/* Cabeçalho */}
+                <div className={estilos.header}>
 
-                    {/* Cabeçalho */}
-                    <div className={estilos.header}>
+                    <h3 className={estilos.titulo}>
+                        Cadastro
+                    </h3>
 
-                        <h3 className={estilos.titulo}>
-                            Cadastro
-                        </h3>
+                    <p className={estilos.subtitulo}>
+                        Faça seu cadastro
+                    </p>
 
-                        <p className={estilos.subtitulo}>
-                            Welcome! Please enter your information below to begin.
-                        </p>
+                </div>
 
+                {/* Campos */}
+                <div className={estilos.formulario}>
+
+                    <input
+                        type="email"
+                        placeholder="Email"
+                        className={estilos.input}
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
+
+                    <input
+                        type="password"
+                        placeholder="Senha"
+                        className={estilos.input}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+
+                    <input
+                        type="password"
+                        placeholder="Confirmar senha"
+                        className={estilos.input}
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                    />
+
+                </div>
+
+                {/* Mensagem de erro */}
+                {error && (
+                    <div className={estilos.mensagem}>
+                        {error}
                     </div>
+                )}
 
-                    {/* Campos */}
-                    <div className={estilos.inputGroup}>
+                {/* Botão Cadastro */}
+                <div className={estilos.buttonContainer}>
 
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            className={estilos.input}
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                        />
-
-                        <input
-                            type="password"
-                            placeholder="Senha"
-                            className={estilos.input}
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                        />
-
-                        <input
-                            type="password"
-                            placeholder="Confirmar"
-                            className={estilos.input}
-                            value={confirmPassword}
-                            onChange={(e) => setConfirmPassword(e.target.value)}
-                        />
-
-                    </div>
-
-                    {/* Erro */}
-                    {error && (
-                        <div className={estilos.erro}>
-                            {error}
-                        </div>
-                    )}
-
-                    {/* Botão cadastro */}
-                    <div className={estilos.buttonContainer}>
-
-                        <button
-                            className={estilos.botaoCadastro}
-                            onClick={signUpWithEmail}
-                            disabled={authing}
-                        >
-                            Cadastrar
-                        </button>
-
-                    </div>
-
-                    {/* Divisor */}
-                    <div className={estilos.divisor}>
-
-                        <div className={estilos.linha}></div>
-
-                        <p className={estilos.textoDivisor}>
-                            OR
-                        </p>
-
-                    </div>
-
-                    {/* Google */}
                     <button
-                        className={estilos.botaoGoogle}
-                        onClick={signUpWithGoogle}
+                        className={estilos.botaoCadastro}
+                        onClick={signUpWithEmail}
                         disabled={authing}
                     >
-                        Login com Google
+                        {authing ? 'Cadastrando...' : 'Cadastrar'}
                     </button>
 
                 </div>
 
-                {/* Login */}
+                {/* Divisor */}
+                <div className={estilos.divisor}>
+
+                    <div className={estilos.linha}></div>
+
+                    <p className={estilos.textoDivisor}>
+                        OU
+                    </p>
+
+                </div>
+
+                {/* Cadastro com Google */}
+                <button
+                    className={estilos.botaoGoogle}
+                    onClick={signUpWithGoogle}
+                    disabled={authing}
+                >
+                    {authing ? 'Cadastrando...' : 'Cadastrar com Google'}
+                </button>
+
+                {/* Rodapé */}
                 <div className={estilos.footer}>
 
                     <p>
+
                         Já possui conta?
-                        <span className={estilos.link}>
-                            <a href="/login">
-                                Login
-                            </a>
-                        </span>
+
+                        <Link
+                            to="/login2"
+                            className={estilos.link}
+                        >
+                            Login
+                        </Link>
 
                     </p>
 
@@ -168,7 +241,10 @@ const Cadastro2 = () => {
             </div>
 
         </div>
-    )
-}
+
+    );
+
+};
 
 export default Cadastro2;
+

@@ -1,328 +1,244 @@
 import estilos from './Login.module.css'
-import {useState} from 'react'
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword } from 'firebase/auth'
-import { useNavigate } from 'react-router-dom'
-
-const Login2 = () => {
-    //Initialize Firebase authentication
-    const auth = getAuth();
-    const navigate = useNavigate();
-    //State variables for managinh authentication state, password. and error messages
-    const [autenticar, setAutenticar] = useState(false)
-    const [email, setEmail] = useState('');
-    const [senha, setSenha] = useState('');
-    const [error, setError] = useState('');
-
-    //function to handle sign-in with google
-    const signInWithGoogle = async () => {
-        setAutenticar(true);
-
-        //use firebase to sign in with google
-        signInWithPopup(auth, new GoogleAuthProvider())
-        .then(response =>{
-            console.log(response.user.uid);
-            navigate('/');
-        })
-        .catch(error => {
-            console.log(error);
-            setAutenticar(false);
-        });
-    }
-    // function to handle sign in with email and password
-    const signInWithEmail = async () => {
-        setAutenticar(true);
-        setEmail('');
-
-           signInWithEmailAndPassword(auth, email, senha)
-           .then(response => {
-            console.log(response.user.uid);
-            navigate('/');
-           })
-           .catch(error => {
-            console.log(error);
-            setError(error.message);
-            setAutenticar(false);
-           })
-    }
-
-  
-return (
-        <div className={estilos.container}>
-
-            {/* Lado esquerdo */}
-            <div className={estilos.left}>
-            </div>
-
-            {/* Lado direito */}
-            <div className={estilos.right}>
-
-                <div className={estilos.formContainer}>
-
-                    {/* Cabeçalho */}
-                    <div className={estilos.header}>
-                        <h3 className={estilos.titulo}>Login</h3>
-
-                        <p className={estilos.subtitulo}>
-                            Welcome Back! Please enter your details.
-                        </p>
-                    </div>
-
-                    {/* Campos */}
-                    <div className={estilos.inputGroup}>
-
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            className={estilos.input}
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                        />
-
-                        <input
-                            type="password"
-                            placeholder="Senha"
-                            className={estilos.input}
-                            value={senha}
-                            onChange={(e) => setSenha(e.target.value)}
-                        />
-
-                    </div>
-
-                    {/* Botão Login */}
-                    <div className={estilos.buttonContainer}>
-
-                        <button
-                            className={estilos.botaoLogin}
-                            onClick={signInWithEmail}
-                            disabled={autenticar}
-                        >
-                           
-                           Login 
-                        </button>
-
-                    </div>
-
-                    {/* Mensagem de erro */}
-                    {error && (
-                        <div className={estilos.erro}>
-                            {error}
-                        </div>
-                    )}
-
-                    {/* Divisor */}
-                    <div className={estilos.divisor}>
-
-                        <div className={estilos.linha}></div>
-
-                        <p className={estilos.textoDivisor}>
-                            OR
-                        </p>
-
-                    </div>
-
-                    {/* Google */}
-                    <button
-                        className={estilos.botaoGoogle}
-                        onClick={signInWithGoogle}
-                        disabled={autenticar}
-                    >
-                        Login com o Google
-                    </button>
-
-                </div>
-
-                {/* Cadastro */}
-                <div className={estilos.footer}>
-
-                    <p>
-                        Não tem Conta?
-                        <span className={estilos.link}>
-                            <a href="/cadastro2">
-                                Cadastre-se
-                            </a>
-                        </span>
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-    );
-}
-
-export default Login2;
-/*
-import estilos from './Login.module.css'
 import { useState } from 'react'
-import { z } from 'zod'
+
+// Importações do Firebase Authentication
 import {
     getAuth,
     GoogleAuthProvider,
     signInWithPopup,
     signInWithEmailAndPassword
 } from 'firebase/auth'
-import { useNavigate } from 'react-router-dom'
 
-// Esquema de validação
-const loginSchema = z.object({
-    email: z.string().email("Digite um e-mail válido."),
-    senha: z
-        .string()
-        .min(6, "A senha deve ter pelo menos 6 caracteres.")
-})
+// Importações do React Router
+import { Link, useNavigate } from 'react-router-dom'
 
 const Login2 = () => {
 
+    // Inicializa o Firebase Authentication
     const auth = getAuth();
+
+    // Hook responsável pela navegação entre páginas
     const navigate = useNavigate();
 
-    const [autenticar, setAutenticar] = useState(false)
-    const [email, setEmail] = useState('')
-    const [senha, setSenha] = useState('')
-    const [error, setError] = useState('')
+    // Estados da aplicação
 
-    // Login com Google
+    // Controla quando uma autenticação está em andamento
+    const [autenticar, setAutenticar] = useState(false);
+
+    // Armazena o e-mail digitado pelo usuário
+    const [email, setEmail] = useState('');
+
+    // Armazena a senha digitada pelo usuário
+    const [senha, setSenha] = useState('');
+
+    // Armazena mensagens de erro
+    const [error, setError] = useState('');
+
+    // Função responsável pelo login utilizando o Google
     const signInWithGoogle = async () => {
 
-        setAutenticar(true)
+        // Limpa mensagens de erro anteriores
+        setError('');
 
-        signInWithPopup(auth, new GoogleAuthProvider())
-            .then(response => {
-                console.log(response.user.uid)
-                navigate('/')
-            })
-            .catch(error => {
-                console.log(error)
-                setError(error.message)
-                setAutenticar(false)
-            })
-    }
+        // Informa que a autenticação começou
+        setAutenticar(true);
 
-    // Login com Email
-    const signInWithEmail = async () => {
+        try {
 
-        // Limpa mensagens antigas
-        setError('')
+            // Abre a janela de login do Google
+            const response = await signInWithPopup(
+                auth,
+                new GoogleAuthProvider()
+            );
 
-        // Validação com Zod
-        const resultado = loginSchema.safeParse({
-            email,
-            senha
-        })
+            // Exibe o UID do usuário no console
+            console.log(response.user.uid);
 
-        if (!resultado.success) {
-            setError(resultado.error.issues[0].message)
-            return
+            // Redireciona para a página inicial
+            navigate('/');
+
+        } catch (error: any) {
+
+            console.log(error);
+
+            // Exibe mensagem de erro ao usuário
+            setError('Não foi possível entrar com o Google.');
+
+        } finally {
+
+            // Finaliza o processo de autenticação
+            setAutenticar(false);
+
         }
 
-        setAutenticar(true)
+    };
 
-        signInWithEmailAndPassword(auth, email, senha)
-            .then(response => {
+    
+    // Função responsável pelo login com e-mail e senha
 
-                console.log(response.user.uid)
+    const signInWithEmail = async () => {
 
-                navigate('/')
+        // Remove mensagens de erro anteriores
+        setError('');
 
-            })
-            .catch(error => {
+        // Verifica se todos os campos foram preenchidos
+        if (email.trim() === '' || senha.trim() === '') {
 
-                console.log(error)
+            setError('Preencha todos os campos.');
 
-                setError(error.message)
+            return;
+        }
 
-                setAutenticar(false)
+        // Inicia a autenticação
+        setAutenticar(true);
 
-            })
-    }
+        try {
+
+            // Realiza o login utilizando o Firebase
+            const response = await signInWithEmailAndPassword(
+                auth,
+                email,
+                senha
+            );
+
+            // Exibe o UID do usuário no console
+            console.log(response.user.uid);
+
+            // Redireciona para a página inicial
+            navigate('/');
+
+        } catch (error: any) {
+
+            console.log(error);
+
+            // Traduz os códigos de erro do Firebase
+            switch (error.code) {
+
+                case 'auth/invalid-credential':
+                    setError('E-mail ou senha incorretos.');
+                    break;
+
+                case 'auth/invalid-email':
+                    setError('E-mail inválido.');
+                    break;
+
+                case 'auth/user-disabled':
+                    setError('Usuário desativado.');
+                    break;
+
+                case 'auth/too-many-requests':
+                    setError('Muitas tentativas. Tente novamente mais tarde.');
+                    break;
+
+                default:
+                    setError('Erro ao realizar o login.');
+
+            }
+
+        } finally {
+
+            // Finaliza a autenticação
+            setAutenticar(false);
+
+        }
+
+    };
 
     return (
+
         <div className={estilos.container}>
 
-            <div className={estilos.left}></div>
+            <div className={estilos.formContainer}>
 
-            <div className={estilos.right}>
+                {/* Cabeçalho da página */}
+                <div className={estilos.header}>
 
-                <div className={estilos.formContainer}>
+                    <h3 className={estilos.titulo}>
+                        Login
+                    </h3>
 
-                    <div className={estilos.header}>
-                        <h3 className={estilos.titulo}>Login</h3>
+                    <p className={estilos.subtitulo}>
+                        Welcome Back! Please enter your details.
+                    </p>
 
-                        <p className={estilos.subtitulo}>
-                            Welcome Back! Please enter your details.
-                        </p>
-                    </div>
+                </div>
 
-                    <div className={estilos.inputGroup}>
+                {/* Campos do formulário */}
+                <div className={estilos.formulario}>
 
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            className={estilos.input}
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                        />
+                    {/* Campo de e-mail */}
+                    <input
+                        type="email"
+                        placeholder="Email"
+                        className={estilos.input}
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
 
-                        <input
-                            type="password"
-                            placeholder="Password"
-                            className={estilos.input}
-                            value={senha}
-                            onChange={(e) => setSenha(e.target.value)}
-                        />
+                    {/* Campo de senha */}
+                    <input
+                        type="password"
+                        placeholder="Senha"
+                        className={estilos.input}
+                        value={senha}
+                        onChange={(e) => setSenha(e.target.value)}
+                    />
 
-                    </div>
+                </div>
 
-                    <div className={estilos.buttonContainer}>
-
-                        <button
-                            className={estilos.botaoLogin}
-                            onClick={signInWithEmail}
-                            disabled={autenticar}
-                        >
-                            Log In With Email and Password
-                        </button>
-
-                    </div>
-
-                    {error && (
-                        <div className={estilos.erro}>
-                            {error}
-                        </div>
-                    )}
-
-                    <div className={estilos.divisor}>
-
-                        <div className={estilos.linha}></div>
-
-                        <p className={estilos.textoDivisor}>
-                            OR
-                        </p>
-
-                    </div>
+                {/* Botão para login com e-mail e senha */}
+                <div className={estilos.buttonContainer}>
 
                     <button
-                        className={estilos.botaoGoogle}
-                        onClick={signInWithGoogle}
+                        className={estilos.botaoLogin}
+                        onClick={signInWithEmail}
                         disabled={autenticar}
                     >
-                        Log In With Google
+                        {autenticar ? 'Entrando...' : 'Login'}
                     </button>
 
                 </div>
 
+                {/* Exibe mensagem de erro caso exista */}
+                {error && (
+                    <div className={estilos.mensagem}>
+                        {error}
+                    </div>
+                )}
+
+                {/* Divisor entre os métodos de login */}
+                <div className={estilos.divisor}>
+
+                    <div className={estilos.linha}></div>
+
+                    <p className={estilos.textoDivisor}>
+                        OU
+                    </p>
+
+                </div>
+
+                {/* Botão para login utilizando o Google */}
+                <button
+                    className={estilos.botaoGoogle}
+                    onClick={signInWithGoogle}
+                    disabled={autenticar}
+                >
+                    {autenticar ? 'Entrando...' : 'Login com Google'}
+                </button>
+
+                {/* Link para a página de cadastro */}
                 <div className={estilos.footer}>
 
                     <p>
-                        Don't have an account?
 
-                        <span className={estilos.link}>
-                            <a href="/signup">
-                                Sign Up
-                            </a>
-                        </span>
+                        Não tem conta?
+
+                        <Link
+                            to="/cadastro2"
+                            className={estilos.link}
+                        >
+                            Cadastre-se
+                        </Link>
 
                     </p>
 
@@ -331,8 +247,9 @@ const Login2 = () => {
             </div>
 
         </div>
-    )
-}
 
-export default Login2
-*/ 
+    );
+
+};
+
+export default Login2;
