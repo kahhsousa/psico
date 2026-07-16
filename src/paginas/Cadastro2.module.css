@@ -1,89 +1,125 @@
+/* Container principal da página */
 .conteiner{
     width:100%;
-    height:100vh;
-
     display:flex;
-    justify-content:center;
+    justify-content:center; /* Centraliza horizontalmente */
+    align-items:center;     /* Centraliza verticalmente */
+    
+}
+
+/* Caixa do formulário */
+.formContainer{
+    width:450px;
+    height:400px;
+    padding:30px;
+    background:#ffffff;
+    border-radius:12px;
+    border:5px solid #4F52AD;
+
+
+    /* Organiza os elementos em coluna */
+    display:flex;
+    flex-direction:column;
     align-items:center;
 }
 
-.formContainer{
-    width:450px;
-    padding:40px;
-    background:#ef4444;
-    border-radius:12px;
-}
+/* Cabeçalho */
 .header{
-    margin-bottom:40px;
+    margin-bottom:25px;
 }
 
+/* Título */
 .titulo{
-    color:#000000;
-    font-size:40px;
+    color:#000;
+    text-align:center;
+    font-size:30px;
     font-weight:bold;
     margin-bottom:10px;
 }
 
+/* Subtítulo */
 .subtitulo{
-    color:#000000;
+    color:#000;
     font-size:18px;
+    text-align:center;
 }
 
+/* Formulário */
 .formulario{
+    width:300px;          /* Define a largura do formulário */
     display:flex;
     flex-direction:column;
+    gap:10px;             /* Espaço entre os elementos */
 }
 
+/* Inputs */
 .input{
+    width:100%;           /* Ocupa toda a largura do formulário */
+    padding:12px;
+    background:#ffffff;
+    border:2px solid #4F52AD;
+    border-radius:8px;
 
+    /* Faz padding e borda entrarem no cálculo da largura */
+    box-sizing:border-box;
 }
 
-
+/* Mensagens de erro */
 .mensagem{
     color:#ff4b4b;
     margin-bottom:20px;
 }
 
+/* Container do botão */
 .buttonContainer{
+    width:100%;          /* Mesma largura do formulário */
     margin-top:10px;
-    background-color: #ff4b4b;
 }
 
+/* Botão Cadastrar */
 .botaoCadastro{
-    width:100%;
+    width:100%;          /* Mesma largura dos inputs */
     padding:16px;
-    border:1px solid rgb(164, 9, 9);
-    background:transparent;
+    background-color: #4F52AD;
     color:white;
+
     border-radius:8px;
     cursor:pointer;
+
     font-size:16px;
     font-weight:600;
+
     transition:.3s;
+
+    /* Mantém a largura correta */
+    box-sizing:border-box;
 }
 
+/* Efeito ao passar o mouse */
 .botaoCadastro:hover{
     background:white;
     color:black;
 }
 
+/* Divisor */
 .divisor{
     position:relative;
 
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
 
     margin:35px 0;
 }
 
+/* Linha do divisor */
 .linha{
     width:100%;
     height:1px;
-
     background:#555;
 }
 
+/* Texto "ou" */
 .textoDivisor{
     position:absolute;
     background:#1a1a1a;
@@ -91,35 +127,35 @@
     padding:0 10px;
 }
 
+/* Botão Google */
 .botaoGoogle{
     width:100%;
-    padding:16px;
+    padding:10px;
+
     background:white;
     color:black;
+
     border:none;
     border-radius:8px;
+
     cursor:pointer;
+
     font-size:16px;
     font-weight:600;
+
     transition:.3s;
+
+    box-sizing:border-box;
 }
 
+/* Hover botão Google */
 .botaoGoogle:hover{
     opacity:.9;
 }
 
+/* Rodapé */
 .footer{
-    margin-top:40px;
-    color:#993838;
+    margin-top:20px;
+    color:#000;
     text-align:center;
-}
-
-.link{
-    margin-left:5px;
-}
-
-.link a{
-    color:rgb(248, 113, 113);
-    font-weight:bold;
-    text-decoration:underline;
 }
