@@ -1,4 +1,5 @@
 import estilos from './Login.module.css'
+import { GoogleLogin } from '@react-oauth/google'
 import { useState } from 'react'
 
 // Importações do Firebase Authentication
