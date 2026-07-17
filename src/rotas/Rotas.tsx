@@ -23,9 +23,7 @@ export function Rotas(){
        <Routes>
 
     {/* Sem Layout */}
-    <Route path="/login2" element={<Login2 />} />
-    <Route path="/cadastro" element={<Cadastro />} />
-    <Route path="/cadastro2" element={<Cadastro2 />} />
+ 
 
 
 
@@ -37,6 +35,7 @@ export function Rotas(){
         <Route path="novoRegistro" element={<NovoRegistro />}/>
         <Route path="perfil" element={<Perfil />}/>
         <Route path="configurações" element={<Configuracoes />}/>
+        
 
 
 
@@ -52,6 +51,9 @@ export function Rotas(){
         <Route path="/profiRegiao" element={<ProfiRegiao />} />
         <Route path="/profissionais" element={<Profissionais />} />
         <Route path="/sobre" element={<Sobre />} />
+           <Route path="/login2" element={<Login2 />} />
+    <Route path="/cadastro" element={<Cadastro />} />
+    <Route path="/cadastro2" element={<Cadastro2 />} />
 
        
 

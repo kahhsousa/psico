@@ -177,10 +177,7 @@ const Cadastro2 = () => {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                     />
-
-                </div>
-
-                {/* Mensagem de erro */}
+                             {/* Mensagem de erro */}
                 {error && (
                     <div className={estilos.mensagem}>
                         {error}
@@ -199,6 +196,10 @@ const Cadastro2 = () => {
                     </button>
 
                 </div>
+
+                </div>
+
+       
 
                 {/* Divisor */}
                 <div className={estilos.divisor}>
