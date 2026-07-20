@@ -9,8 +9,9 @@
 
 /* Caixa do formulário */
 .formContainer{
+    margin-top: 53px;
     width:450px;
-    height:400px;
+    height:auto;
     padding:30px;
     background:#ffffff;
     border-radius:12px;
@@ -67,7 +68,6 @@
 /* Mensagens de erro */
 .mensagem{
     color:#ff4b4b;
-    margin-bottom:20px;
 }
 
 /* Container do botão */
@@ -81,6 +81,7 @@
     width:100%;          /* Mesma largura dos inputs */
     padding:16px;
     background-color: #4F52AD;
+    border-color: #4F52AD;
     color:white;
 
     border-radius:8px;
@@ -98,7 +99,7 @@
 /* Efeito ao passar o mouse */
 .botaoCadastro:hover{
     background:white;
-    color:black;
+    color:#4F52AD;
 }
 
 /* Divisor */
@@ -113,44 +114,41 @@
 }
 
 /* Linha do divisor */
-.linha{
-    width:100%;
-    height:1px;
-    background:#555;
-}
+
 
 /* Texto "ou" */
 .textoDivisor{
     position:absolute;
-    background:#1a1a1a;
-    color:#999;
+    background: #4F52AD;
+    color:#ffffff;
     padding:0 10px;
 }
 
 /* Botão Google */
 .botaoGoogle{
-    width:100%;
-    padding:10px;
+    width:300px; /* ou 100%, se preferir */
+    padding:12px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px; /* Espaço entre o ícone e o texto */
 
     background:white;
     color:black;
-
-    border:none;
+    border:2px solid #ddd;
     border-radius:8px;
-
     cursor:pointer;
 
     font-size:16px;
     font-weight:600;
 
     transition:.3s;
-
     box-sizing:border-box;
 }
 
-/* Hover botão Google */
 .botaoGoogle:hover{
-    opacity:.9;
+    background:#ececec;
 }
 
 /* Rodapé */

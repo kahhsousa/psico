@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FcGoogle } from "react-icons/fc";
 import estilos from './Cadastro2.module.css';
 
 import {
@@ -217,7 +218,10 @@ const Cadastro2 = () => {
                     className={estilos.botaoGoogle}
                     onClick={signUpWithGoogle}
                     disabled={authing}
+
                 >
+                <FcGoogle />
+
                     {authing ? 'Cadastrando...' : 'Cadastrar com Google'}
                 </button>
 

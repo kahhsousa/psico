@@ -1,5 +1,6 @@
 import estilos from './Login.module.css'
-import { GoogleLogin } from '@react-oauth/google'
+import { FcGoogle } from "react-icons/fc";
+
 import { useState } from 'react'
 
 // Importações do Firebase Authentication
@@ -159,7 +160,7 @@ const Login2 = () => {
                     </h3>
 
                     <p className={estilos.subtitulo}>
-                        Welcome Back! Please enter your details.
+                        Bem-Vindo de Volta
                     </p>
 
                 </div>
@@ -184,8 +185,13 @@ const Login2 = () => {
                         value={senha}
                         onChange={(e) => setSenha(e.target.value)}
                     />
-
-                </div>
+                               {/* Exibe mensagem de erro caso exista */}
+                {error && (
+                    <div className={estilos.mensagem}>
+                        {error}
+                    </div>
+                )}
+    
 
                 {/* Botão para login com e-mail e senha */}
                 <div className={estilos.buttonContainer}>
@@ -200,13 +206,10 @@ const Login2 = () => {
 
                 </div>
 
-                {/* Exibe mensagem de erro caso exista */}
-                {error && (
-                    <div className={estilos.mensagem}>
-                        {error}
-                    </div>
-                )}
+                </div>
+             
 
+        
                 {/* Divisor entre os métodos de login */}
                 <div className={estilos.divisor}>
 
@@ -224,6 +227,8 @@ const Login2 = () => {
                     onClick={signInWithGoogle}
                     disabled={autenticar}
                 >
+                           <FcGoogle />
+
                     {autenticar ? 'Entrando...' : 'Login com Google'}
                 </button>
 

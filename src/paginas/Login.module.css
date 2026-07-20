@@ -1,132 +1,146 @@
 .container{
     width:100%;
-    height:100vh;
-
     display:flex;
     justify-content:center;
     align-items:center;
 }
 
 .formContainer{
+    margin-top: 40px;
+    height:auto;
     width:450px;
     padding:40px;
-    background:#ef4444;
+    background:#ffffff;
     border-radius:12px;
-}
-.header{
-    width:100%;
+        border:5px solid #4F52AD;
+
+
+      /* Organiza os elementos em coluna */
     display:flex;
     flex-direction:column;
-    margin-bottom:40px;
-    color:rgb(0, 0, 0);
+    align-items:center;
+}
+.header{
+    margin-bottom: 25px;
+
 }
 
 .titulo{
-    font-size:2.25rem;
+ color:#000;
+    text-align:center;
+    font-size:30px;
     font-weight:bold;
     margin-bottom:10px;
 }
 
 .subtitulo{
-    font-size:1.125rem;
-    margin-bottom:16px;
+    color:#000;
+    font-size:18px;
+    text-align:center;
 }
 
 .formulario{
-    width:100%;
+   width:300px;          /* Define a largura do formulário */
     display:flex;
     flex-direction:column;
-    margin-bottom:24px;
+    gap:10px;         
 }
 
 .input{
-    width:100%;
-    padding:10px 0;
-    margin-bottom:16px;
-    background:transparent;
-    border:none;
-    border-bottom:1px solid #000000;
-    color:rgb(0, 0, 0);
-    outline:none;
-    transition:.3s;
+ width:100%;           /* Ocupa toda a largura do formulário */
+    padding:12px;
+    background:#ffffff;
+    border:2px solid #4F52AD;
+    border-radius:8px;
+
+    /* Faz padding e borda entrarem no cálculo da largura */
+    box-sizing:border-box;
 }
 
 
 .buttonContainer{
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    margin-bottom:16px;
+  width:100%;          /* Mesma largura do formulário */
+    margin-top:10px;
 }
 
 .botaoLogin{
-    width:100%;
+   width:100%;          /* Mesma largura dos inputs */
     padding:16px;
-    margin:8px 0;
-    background:transparent;
-    color:rgb(0, 0, 0);
-    border:1px solid rgb(0, 0, 0);
+    background-color: #4F52AD;
+    border-color: #4F52AD;
+    color:white;
+
     border-radius:8px;
-    font-weight:600;
-    display:flex;
-    justify-content:center;
-    align-items:center;
     cursor:pointer;
+
+    font-size:16px;
+    font-weight:600;
+
     transition:.3s;
+
+    /* Mantém a largura correta */
+    box-sizing:border-box;
 }
 
 .botaoLogin:hover{
     background:white;
-    color:#1a1a1a;
+    color:#4F52AD;
+    border-color: #4F52AD;
 }
 
 .mensagem{
-    color:#000000;
+    color:#ff4b4b;
 
-    margin-bottom:16px;
 }
 
 .divisor{
-  
+      position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:25px ;
 }
 
 .linha{}
 
 .textoDivisor{
     position:absolute;
-    padding:0 8px;
-    background:#1a1a1a;
-    color:#6b7280;
-    font-size:1.125rem;
+    background: #4F52AD;
+    color:#ffffff;
+    padding:0 10px;
 }
 
 .botaoGoogle{
-    width:100%;
-    margin-top:28px;
-    padding:16px;
-    background:white;
-    color:black;
+    width:300px; /* ou 100%, se preferir */
+    padding:12px;
 
-    border:none;
-    border-radius:8px;
-    font-weight:600;
     display:flex;
     justify-content:center;
     align-items:center;
+    gap:10px; /* Espaço entre o ícone e o texto */
+
+    background:white;
+    color:black;
+    border:2px solid #ddd;
+    border-radius:8px;
     cursor:pointer;
+
+    font-size:16px;
+    font-weight:600;
+
     transition:.3s;
+    box-sizing:border-box;
 }
 
 .botaoGoogle:hover{
     background:#ececec;
 }
-
 .footer{
     width:100%;
     display:flex;
     justify-content:center;
     align-items:center;
-    margin-top:40px;
+    margin-top:10px;
 }
 
 
