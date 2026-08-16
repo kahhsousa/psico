@@ -31,16 +31,9 @@ export function Menu() {
         {
             rota: '/sobre',
             rotulo: 'Sobre'
-        },
-        {
-            rota: '/login2',
-            rotulo: 'Login'
-        },
-        {
-            rota:'/homeDiario',
-            rotulo:'Diario'
-
         }
+        
+      
     ]
 
     return (

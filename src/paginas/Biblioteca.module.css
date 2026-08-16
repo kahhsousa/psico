@@ -36,6 +36,11 @@ margin-left: 170px;
   border: 2px solid;
   border-radius: 16px;
 
+    /* Remove a aparência padrão do link */
+  text-decoration: none;
+  color: inherit;
+
+
   box-sizing: border-box;
 
   cursor: pointer;

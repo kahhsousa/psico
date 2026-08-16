@@ -71,8 +71,6 @@ export function Oficinas() {
   return (
     <main className={estilos.container}>
 
-      <div className={estilos.formaSuperior}></div>
-      <div className={estilos.formaInferior}></div>
 
       <section className={estilos.conteudo}>
         <h1 className={estilos.titulo}>Sugestão de Oficinas</h1>

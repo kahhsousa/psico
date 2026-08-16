@@ -4,4 +4,5 @@ export type Categoria = {
   nome: string;
   classe: string;
   icone: ReactNode;
+  rota: string;
 };
