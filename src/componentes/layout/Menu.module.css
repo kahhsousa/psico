@@ -104,3 +104,56 @@
     transform: translateY(-2px);
     box-shadow: 0 6px 15px rgba(0, 0, 0, .2);
 }
+/* Responsividade */
+@media (max-width: 1000px) {
+
+    .container {
+        height: auto;
+        min-height: 120px;
+
+        padding: 20px;
+
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .item {
+        padding: 10px 12px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .nome {
+        font-size: 26px;
+    }
+
+    .menu {
+        width: 100%;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .item,
+    .botaoLogin {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+}

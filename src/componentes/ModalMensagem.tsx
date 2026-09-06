@@ -1,11 +1,10 @@
-import estilos from './ModalMensagem.module.css'
+import estilos from "./ModalMensagem.module.css";
 
-// Propriedades recebidas pelo componente
 interface ModalMensagemProps {
-    exibir: boolean
-    titulo: string
-    texto: string
-    ocultar: () => void
+    exibir: boolean;
+    titulo: string;
+    texto: string;
+    ocultar: () => void;
 }
 
 export function ModalMensagem({
@@ -15,27 +14,33 @@ export function ModalMensagem({
     ocultar
 }: ModalMensagemProps) {
 
-    // Se o modal não deve aparecer, não renderiza nada
+    // Se não estiver aberto, não mostra o card
     if (!exibir) {
-        return null
+        return null;
     }
 
     return (
         <div className={estilos.conteiner}>
 
-            {/* Título do modal */}
-            <p className={estilos.titulo}>
-                {titulo}
-            </p>
+            {/* Cabeçalho do card detalhado */}
+            <div className={estilos.cabecalho}>
 
-            {/* Área onde a mensagem é exibida */}
-            <div className={estilos.conteinerMensagem}>
-                <p className={estilos.mensagem}>
-                    {texto}
-                </p>
+                {/* Bolinha decorativa */}
+                <div className={estilos.bolinha}></div>
+
+                {/* Nome do profissional */}
+                <h3 className={estilos.titulo}>
+                    {titulo}
+                </h3>
+
             </div>
 
-            {/* Fecha o modal ao clicar */}
+            {/* Informações do profissional */}
+            <div className={estilos.mensagem}>
+                {texto}
+            </div>
+
+            {/* Botão para fechar */}
             <button
                 className={estilos.botao}
                 onClick={ocultar}
@@ -44,5 +49,5 @@ export function ModalMensagem({
             </button>
 
         </div>
-    )
+    );
 }

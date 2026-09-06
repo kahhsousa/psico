@@ -1,62 +1,94 @@
-import estilos from './Profissionais.module.css'
-import { useState } from 'react'
-import { profissionais } from '../componentes/DadosProfissionais'
-import { Link } from 'react-router-dom'
-import { AiFillCaretRight } from "react-icons/ai"
-
+import estilos from "./Profissionais.module.css";
+import { useState } from "react";
+import { profissionais } from "../componentes/DadosProfissionais";
+import { Link } from "react-router-dom";
+import { AiFillCaretRight } from "react-icons/ai";
+import { ModalMensagem } from "../componentes/ModalMensagem";
 
 export function Profissionais() {
 
-    /*Esse negócio com o number no final serve para dizer que a variável vai armazenar 
-    um número (que é o id de cada profissional) ou vazio (nenhum profissional aberto)
-    e null é também o estado inicial, ou seja, quando a página é carregada, nenhum profissional
-    está aberto*/
-    const [profissionalAberto, setProfissionalAberto] = useState<number | null>(null);
+    const [profissionalAberto, setProfissionalAberto] =
+        useState<number | null>(null);
 
     return (
         <main className={estilos.conteiner}>
 
+            {/* Cabeçalho da página */}
             <div className={estilos.cabecalho}>
-                <h1 className={estilos.titulo}>Profissionais da Região</h1>
+
+                <h1 className={estilos.titulo}>
+                    Profissionais da Região
+                </h1>
 
                 <Link
                     className={estilos.link}
-                    to={"/profiRegiao"}
+                    to="/profiRegiao"
                 >
                     <AiFillCaretRight />
                 </Link>
+
             </div>
 
-            <h2 className={estilos.subtitulo}>Entendendo cada profissional</h2>
-            <h2 className={estilos.subtitulo}>Quem procurar? </h2>
+            <h2 className={estilos.subtitulo}>
+                Entendendo cada profissional
+            </h2>
 
+            <h2 className={estilos.subtitulo}>
+                Quem procurar?
+            </h2>
+
+            {/* Cards dos profissionais */}
             <div className={estilos.resumos}>
+                                           {/* Três bolinhas decorativas */}
 
                 {profissionais.map((profissional) => (
 
-                    //esta parte é onde as informações definidas em DadosProfissionais.tsx vão ser exibidas
                     <div
-                        className={estilos.resumo}
+                        className={estilos.itemProfissional}
                         key={profissional.id}
                     >
-                        <h3 className={estilos.nome}>{profissional.nome}</h3>
 
-                        <p className={estilos.indicacao}>
-                            <strong>Indicação:</strong>{" "}
-                            {profissional.indicacao}
-                        </p>
+                        {/* Card de resumo */}
+                        <div className={estilos.resumo}>
 
-                        <button
-                            className={estilos.mais}
-                            onClick={() =>
-                                setProfissionalAberto(
-                                    profissionalAberto === profissional.id
-                                        ? null
-                                        : profissional.id
-                                )
-                            }
-                        > Clique para saber mais
-                        </button>
+                            <h3 className={estilos.nome}>
+                                {profissional.nome}
+                            </h3>
+
+                            <p className={estilos.indicacao}>
+                                <strong>Indicação:</strong>{" "}
+                                {profissional.indicacao}
+                            </p>
+
+                            <button
+                                className={estilos.mais}
+                                onClick={() =>
+                                    setProfissionalAberto(
+                                        profissionalAberto === profissional.id
+                                            ? null
+                                            : profissional.id
+                                    )
+                                }
+                            >
+                                Clique para saber mais
+                            </button>
+  
+
+                        </div>
+
+                        {/* Detalhes aparecem abaixo do card clicado */}
+                        {profissionalAberto === profissional.id && (
+                            <ModalMensagem
+                                exibir={true}
+                                titulo={profissional.nome}
+                                texto={`Descrição: ${profissional.descricao}
+
+Quando procurar: ${profissional.quandoProcurar}`}
+                                ocultar={() =>
+                                    setProfissionalAberto(null)
+                                }
+                            />
+                        )}
 
                     </div>
 
@@ -64,34 +96,6 @@ export function Profissionais() {
 
             </div>
 
-            <div className={estilos.formaSuperior}></div>
-            <div className={estilos.formaInferior}></div>
-
-            <div className={estilos.detalhes}>
-
-                {profissionais
-                    .filter(
-                        (profissional) =>
-                            profissional.id === profissionalAberto
-                    )
-                    .map((profissional) => (
-                        <div
-                            className={estilos.cardDetalhado}
-                            key={profissional.id}
-                        >
-                            <h3 className={estilos.nome}>{profissional.nome}</h3>
-
-                            <p className={estilos.descricao}>{profissional.descricao}</p>
-
-                            <p className={estilos.procurar}>
-                                <strong>Quando procurar:</strong>{" "}
-                                {profissional.quandoProcurar}
-                            </p>
-                        </div>
-                    ))}
-
-            </div>
-
         </main>
-    )
+    );
 }

@@ -1,98 +1,108 @@
+/* Card detalhado */
 .conteiner {
-    position: fixed;
-
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
-    width: 380px;
-
-    display: flex;
-    flex-direction: column;
-
-    background: rgba(255, 255, 255, 0.10);
-    backdrop-filter: blur(12px);
-
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
-
-    overflow: hidden;
-
-    box-shadow: 0 15px 35px rgba(0, 0, 0, .35);
-
-    z-index: 9999;
-}
-
-.titulo {
     width: 100%;
 
-    padding: 18px;
+    margin-top: 20px;
 
-    text-align: center;
+    padding: 20px;
 
-    background: linear-gradient(
-        90deg,
-        var(--cor-amarelo),
-        var(--cor-roxo1)
-    );
+    background-color: var(--cor-fundo-container);
+
+    border: 3px solid var(--cor-roxo1);
+
+    border-radius: 10px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Cabeçalho do card */
+.cabecalho {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+/* Bolinha colorida */
+.bolinha {
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    background-color: var(--cor-roxo1);
+
+    flex-shrink: 0;
+}
+
+/* Nome do profissional */
+.titulo {
+    margin: 0;
 
     color: var(--cor-preto);
 
-    font-family: var(--fonte-base);
+    font-family: var(--fonte-base1);
+
     font-size: var(--tamanho-base2);
-    font-weight: bold;
+
+    font-weight: 500;
 }
 
-.conteinerMensagem {
-    padding: 35px 25px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
+/* Texto das informações */
 .mensagem {
-    text-align: center;
+    padding: 0 5px;
 
-    color: black;
+    color: var(--cor-preto);
 
     font-family: var(--fonte-base1);
-    font-size: var(--tamanho-base1);
 
-    line-height: 1.6;
+    font-size: var(--tamanho-pequeno);
+
+    line-height: 1.5;
 
     white-space: pre-line;
 }
 
+/* Botão Fechar */
 .botao {
-    width: 150px;
+    display: block;
 
-    margin: 0 auto 25px;
+    width: 120px;
 
-    padding: 12px;
+    margin: 25px auto 0;
+
+    padding: 10px;
 
     border: none;
-    border-radius: 10px;
+
+    border-radius: 8px;
+
+    background-color: var(--cor-roxo1);
+
+    color: var(--cor-branco);
+
+    font-family: var(--fonte-base1);
+
+    font-size: var(--tamanho-pequeno);
+
+    font-weight: 600;
 
     cursor: pointer;
 
-    font-family: var(--fonte-base1);
-    font-size: var(--tamanho-base1);
-
-    color: var(--cor-preto);
-
-    background: linear-gradient(
-        90deg,
-        var(--cor-amarelo),
-        var(--cor-roxo1)
-    );
-
-    transition: transform .2s ease,
-                box-shadow .2s ease;
+    transition: 0.2s;
 }
 
+/* Efeito do botão */
 .botao:hover {
     transform: translateY(-3px);
 
-    box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.15);
 }

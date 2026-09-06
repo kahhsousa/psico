@@ -1,151 +1,188 @@
-.container{
-    width:100%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+/* Container principal da página */
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.formContainer{
+/* Caixa principal do formulário */
+.formContainer {
     margin-top: 40px;
-    height:auto;
-    width:450px;
-    padding:40px;
-    background:#ffffff;
-    border-radius:12px;
-        border:5px solid #4F52AD;
+    width: 450px;
+    padding: 40px;
 
+    background: #ffffff;
+    border-radius: 12px;
+    border: 5px solid #4F52AD;
 
-      /* Organiza os elementos em coluna */
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
-.header{
+
+/* Cabeçalho do formulário */
+.header {
     margin-bottom: 25px;
-
 }
 
-.titulo{
- color:#000;
-    text-align:center;
-    font-size:30px;
-    font-weight:bold;
-    margin-bottom:10px;
+/* Título principal */
+.titulo {
+    color: #000;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 10px;
 }
 
-.subtitulo{
-    color:#000;
-    font-size:18px;
-    text-align:center;
+/* Texto abaixo do título */
+.subtitulo {
+    color: #000;
+    font-size: 18px;
+    text-align: center;
 }
 
-.formulario{
-   width:300px;          /* Define a largura do formulário */
-    display:flex;
-    flex-direction:column;
-    gap:10px;         
+/* Área dos campos */
+.formulario {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.input{
- width:100%;           /* Ocupa toda a largura do formulário */
-    padding:12px;
-    background:#ffffff;
-    border:2px solid #4F52AD;
-    border-radius:8px;
+/* Campos de e-mail e senha */
+.input {
+    width: 100%;
+    padding: 12px;
 
-    /* Faz padding e borda entrarem no cálculo da largura */
-    box-sizing:border-box;
+    background: #ffffff;
+    border: 2px solid #4F52AD;
+    border-radius: 8px;
+    box-sizing: border-box;
 }
 
-
-.buttonContainer{
-  width:100%;          /* Mesma largura do formulário */
-    margin-top:10px;
+/* Área do botão de login */
+.buttonContainer {
+    width: 100%;
+    margin-top: 10px;
 }
 
-.botaoLogin{
-   width:100%;          /* Mesma largura dos inputs */
-    padding:16px;
+/* Botão de login */
+.botaoLogin {
+    width: 100%;
+    padding: 16px;
+
     background-color: #4F52AD;
-    border-color: #4F52AD;
-    color:white;
+    border: 2px solid #4F52AD;
+    color: white;
 
-    border-radius:8px;
-    cursor:pointer;
+    border-radius: 8px;
+    cursor: pointer;
 
-    font-size:16px;
-    font-weight:600;
+    font-size: 16px;
+    font-weight: 600;
 
-    transition:.3s;
-
-    /* Mantém a largura correta */
-    box-sizing:border-box;
+    transition: 0.3s;
+    box-sizing: border-box;
 }
 
-.botaoLogin:hover{
-    background:white;
-    color:#4F52AD;
-    border-color: #4F52AD;
+/* Efeito ao passar o mouse */
+.botaoLogin:hover {
+    background: white;
+    color: #4F52AD;
 }
 
-.mensagem{
-    color:#ff4b4b;
-
+/* Mensagem de erro */
+.mensagem {
+    color: #ff4b4b;
 }
 
-.divisor{
-      position:relative;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin:25px ;
+/* Divisor entre os métodos de login */
+.divisor {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin: 25px;
 }
 
-.linha{}
-
-.textoDivisor{
-    position:absolute;
+/* Linha do divisor */
+.linha {
+    width: 300px;
+    height: 1px;
     background: #4F52AD;
-    color:#ffffff;
-    padding:0 10px;
 }
 
-.botaoGoogle{
-    width:300px; /* ou 100%, se preferir */
-    padding:12px;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:10px; /* Espaço entre o ícone e o texto */
-
-    background:white;
-    color:black;
-    border:2px solid #ddd;
-    border-radius:8px;
-    cursor:pointer;
-
-    font-size:16px;
-    font-weight:600;
-
-    transition:.3s;
-    box-sizing:border-box;
+/* Texto "OU" */
+.textoDivisor {
+    position: absolute;
+    background: #4F52AD;
+    color: #ffffff;
+    padding: 0 10px;
 }
 
-.botaoGoogle:hover{
-    background:#ececec;
-}
-.footer{
-    width:100%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin-top:10px;
+/* Botão do Google */
+.botaoGoogle {
+    width: 300px;
+    padding: 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    background: white;
+    color: black;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    transition: 0.3s;
+    box-sizing: border-box;
 }
 
-
-.link{
-    margin-left:5px;
-    font-weight:600;
+/* Efeito ao passar o mouse */
+.botaoGoogle:hover {
+    background: #ececec;
 }
 
+/* Área do link de cadastro */
+.footer {
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Link para cadastro */
+.link {
+    margin-left: 5px;
+    font-weight: 600;
+}
+/* Responsividade */
+@media (max-width: 500px) {
+
+    .container {
+        padding: 20px 15px;
+        box-sizing: border-box;
+    }
+
+    .formContainer {
+        width: 100%;
+        max-width: 450px;
+        padding: 30px 20px;
+        box-sizing: border-box;
+    }
+
+    .formulario {
+        width: 100%;
+    }
+
+    .linha {
+        width: 100%;
+    }
+
+    .botaoGoogle {
+        width: 100%;
+    }
+}

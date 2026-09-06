@@ -10,7 +10,7 @@
 }
 
 .conteudo h1 {
-    margin: 0 0 45px 0;
+    margin: 0 0 45px;
 
     font-size: 34px;
     font-weight: 500;
@@ -25,33 +25,7 @@
    BOLHAS DECORATIVAS
 ========================= */
 
-.bolha {
-    position: absolute;
 
-    width: 310px;
-    height: 310px;
-
-    border-radius: 50%;
-
-    background: linear-gradient(
-        135deg,
-        #d886ed,
-        #e8b9ed,
-        #f7e895
-    );
-
-    opacity: 0.85;
-}
-
-.bolhaDireita {
-    right: -30px;
-    top: -40px;
-}
-
-.bolhaEsquerda {
-    left: -100px;
-    bottom: -100px;
-}
 
 
 /* =========================
@@ -60,26 +34,19 @@
 
 .card {
     width: 100%;
-
     min-height: 395px;
 
     background: #faf6f6;
 
     border: 1px solid #b8b8b8;
-
     border-radius: 15px;
 
     padding: 33px 20px;
-
     box-sizing: border-box;
 
     display: grid;
-
     grid-template-columns: 1fr 1px 1fr;
-
     gap: 40px;
-
-    position: relative;
 
     z-index: 2;
 }
@@ -95,9 +62,7 @@
 
 .tituloCategoria {
     display: flex;
-
     align-items: center;
-
     gap: 20px;
 
     margin-bottom: 25px;
@@ -112,12 +77,10 @@
     background: #929090;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     color: white;
-
     font-size: 21px;
 }
 
@@ -125,7 +88,6 @@
     margin: 0;
 
     font-size: 23px;
-
     font-weight: 400;
 }
 
@@ -136,7 +98,6 @@
 
 .pergunta {
     margin-left: 25px;
-
     margin-bottom: 24px;
 }
 
@@ -144,7 +105,6 @@
     margin: 0 0 7px;
 
     font-size: 18px;
-
     color: #151515;
 }
 
@@ -179,7 +139,6 @@
 
 .divisoria {
     width: 1px;
-
     height: 100%;
 
     background: #9c9c9c;
@@ -210,7 +169,6 @@
     margin: 0 0 10px;
 
     font-size: 18px;
-
     font-weight: 400;
 }
 
@@ -218,7 +176,6 @@
     margin: 0;
 
     font-size: 15px;
-
     line-height: 1.25;
 
     text-align: left;
@@ -237,7 +194,6 @@
 
     .card {
         grid-template-columns: 1fr;
-
         gap: 25px;
     }
 

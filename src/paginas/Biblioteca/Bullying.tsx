@@ -1,16 +1,12 @@
 import { useState } from "react";
-import estilos from "./Ansiedade.module.css";
+import estilos from "./Bullying.module.css";
 import { FaLink } from "react-icons/fa";
 import type { Pergunta } from "../../tipos/Pergunta";
 
-export function Ansiedade() {
+export function Bullying() {
 
-    // Guarda o ID da pergunta cuja resposta está aberta
     const [respostaAberta, setRespostaAberta] = useState(1);
 
-    // Lista de perguntas e respostas
-    // O TypeScript garante que cada objeto tenha:
-    // id, pergunta e resposta
     const perguntas: Pergunta[] = [
         {
             id: 1,
@@ -32,13 +28,13 @@ Também é importante lembrar que cada pessoa lida com a ansiedade de uma maneir
     return (
         <main className={estilos.conteudo}>
 
-            <div className={estilos.bolhaDireita}></div>
-            <div className={estilos.bolhaEsquerda}></div>
+         
 
             <h1>Biblioteca de Conteúdos</h1>
 
             <section className={estilos.card}>
 
+                {/* Perguntas */}
                 <div className={estilos.perguntas}>
 
                     <div className={estilos.tituloCategoria}>
@@ -51,21 +47,22 @@ Também é importante lembrar que cada pessoa lida com a ansiedade de uma maneir
 
                     </div>
 
-                    {perguntas.map((pergunta) => (
+                    {/* Exibe as perguntas */}
+                    {perguntas.map((perguntaAtual) => (
 
                         <div
                             className={estilos.pergunta}
-                            key={pergunta.id}
+                            key={perguntaAtual.id}
                         >
 
                             <p>
-                                {pergunta.id}. {pergunta.pergunta}
+                                {perguntaAtual.id}. {perguntaAtual.pergunta}
                             </p>
 
                             <button
                                 className={estilos.botaoResposta}
                                 onClick={() =>
-                                    setRespostaAberta(pergunta.id)
+                                    setRespostaAberta(perguntaAtual.id)
                                 }
                             >
                                 Ver resposta
@@ -79,6 +76,7 @@ Também é importante lembrar que cada pessoa lida com a ansiedade de uma maneir
 
                 <div className={estilos.divisoria}></div>
 
+                {/* Resposta selecionada */}
                 <div className={estilos.resposta}>
 
                     <h3>
@@ -88,7 +86,8 @@ Também é importante lembrar que cada pessoa lida com a ansiedade de uma maneir
                     <p>
                         {
                             perguntas.find(
-                                (pergunta) => pergunta.id === respostaAberta
+                                (perguntaAtual) =>
+                                    perguntaAtual.id === respostaAberta
                             )?.resposta
                         }
                     </p>

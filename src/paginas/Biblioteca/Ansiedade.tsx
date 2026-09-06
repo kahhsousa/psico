@@ -5,12 +5,8 @@ import type { Pergunta } from "../../tipos/Pergunta";
 
 export function Ansiedade() {
 
-    // Guarda o ID da pergunta cuja resposta está aberta
     const [respostaAberta, setRespostaAberta] = useState(1);
 
-    // Lista de perguntas e respostas
-    // Pergunta[] significa que este é um array
-    // formado por objetos do tipo Pergunta
     const perguntas: Pergunta[] = [
         {
             id: 1,
@@ -32,39 +28,25 @@ Também é importante lembrar que cada pessoa lida com a ansiedade de uma maneir
     return (
         <main className={estilos.conteudo}>
 
-            {/* Bolha decorativa da direita */}
-            <div className={estilos.bolhaDireita}></div>
-
-            {/* Bolha decorativa da esquerda */}
-            <div className={estilos.bolhaEsquerda}></div>
-
-            {/* Título principal */}
+         
             <h1>Biblioteca de Conteúdos</h1>
 
-            {/* Card principal */}
             <section className={estilos.card}>
 
-                {/* Área das perguntas */}
+                {/* Perguntas */}
                 <div className={estilos.perguntas}>
 
-                    {/* Título da categoria */}
                     <div className={estilos.tituloCategoria}>
 
-                        {/* Ícone da categoria */}
                         <div className={estilos.iconeCategoria}>
                             <FaLink />
                         </div>
 
-                        {/* Nome da categoria */}
                         <h2>Ansiedade</h2>
 
                     </div>
 
-                    {/* 
-                        map() passa por todas as perguntas do
-                         array e, para cada uma, cria o <p>
-                          mostrando o ID e o texto daquela pergunta.
-                    */}
+                    {/* Exibe as perguntas */}
                     {perguntas.map((perguntaAtual) => (
 
                         <div
@@ -72,12 +54,10 @@ Também é importante lembrar que cada pessoa lida com a ansiedade de uma maneir
                             key={perguntaAtual.id}
                         >
 
-                            {/* Mostra o número e o texto da pergunta */}
                             <p>
                                 {perguntaAtual.id}. {perguntaAtual.pergunta}
                             </p>
 
-                            {/* Botão para selecionar a pergunta */}
                             <button
                                 className={estilos.botaoResposta}
                                 onClick={() =>
@@ -93,23 +73,15 @@ Também é importante lembrar que cada pessoa lida com a ansiedade de uma maneir
 
                 </div>
 
-                {/* Linha divisória */}
                 <div className={estilos.divisoria}></div>
 
-                {/* Área da resposta */}
+                {/* Resposta selecionada */}
                 <div className={estilos.resposta}>
 
-                    {/* Mostra o número da pergunta selecionada */}
                     <h3>
                         {respostaAberta}. Resposta:
                     </h3>
 
-                    {/* 
-                        "Pegue o ID da pergunta que você está analisando 
-                        e veja se ele é igual ao ID da pergunta que o
-                         usuário clicou para ver a resposta. Se for 
-                         igual, pegue o elemento resposta dela e retorne."
-                    */}
                     <p>
                         {
                             perguntas.find(

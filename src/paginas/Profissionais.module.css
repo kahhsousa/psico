@@ -1,31 +1,29 @@
+/* Área principal da página */
 .conteiner {
     width: 100%;
     min-height: 100vh;
-    padding: 60px 70px;
+    padding: 60px;
     box-sizing: border-box;
     background: var(--cor-fundo);
-    position: relative;
-    overflow: hidden;
 }
 
-/* TÍTULOS */
-
+/* Cabeçalho com título e seta */
 .cabecalho {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 0, 5px;
 }
 
+/* Título principal */
 .titulo {
     font-family: var(--fonte-base);
-    font-size: var(--tamanho-titulo);
+    font-size: 35px;
     font-weight: 500;
     color: var(--cor-preto);
-    margin: 0;
-    margin-bottom: 10px;
+    margin: 0 0 10px;
 }
 
+/* Seta para a página dos profissionais */
 .link {
     display: flex;
     align-items: center;
@@ -34,6 +32,7 @@
     text-decoration: none;
 }
 
+/* Subtítulo */
 .subtitulo {
     font-family: var(--fonte-base);
     font-size: var(--tamanho-base2);
@@ -43,154 +42,108 @@
     line-height: 1.2;
 }
 
-/* CARDS SUPERIORES */
-
+/* Área que organiza os cards */
 .resumos {
     width: 100%;
+
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-top: 60px;
+
+    gap: 16px;
+
+    margin-top: 55px;
+
     font-family: var(--fonte-base1);
 }
 
+/* Agrupa o card principal e o card detalhado */
+.itemProfissional {
+    width: 100%;
+}
+
+/* Card resumido */
 .resumo {
+    width: 100%;
+
     background-color: var(--cor-fundo-container);
+
     border: 3px solid var(--cor-azul-kah);
     border-radius: 10px;
+
     padding: 18px;
+
     min-height: 110px;
+
     display: flex;
     flex-direction: column;
+
+    box-sizing: border-box;
+
     transition: 0.3s;
 }
 
+/* Efeito ao passar o mouse */
 .resumo:hover {
-    transform: scale(1.25);
-    border: 3px solid var(--cor-roxo1);
+    transform: translateY(-3px);
+
+    border-color: var(--cor-roxo1);
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.12);
 }
 
+/* Nome do profissional */
 .nome {
     font-size: var(--tamanho-base2);
+
     font-family: var(--fonte-base1);
+
     font-weight: 500;
+
     color: var(--cor-preto);
-    margin-bottom: 10px;
+
+    margin: 0 0 10px;
 }
 
+/* Indicação do profissional */
 .indicacao {
     font-size: var(--tamanho-pequeno);
+
     font-family: var(--fonte-base1);
+
     line-height: 1.3;
+
     color: var(--cor-preto);
+
     margin: 0;
 }
 
-/* BOTÃO */
-
+/* Botão "Clique para saber mais" */
 .mais {
     background: none;
+
     border: none;
+
     color: var(--cor-roxo1);
+
     font-size: var(--tamanho-pequeno);
+
     font-family: var(--fonte-base1);
+
     font-weight: 600;
+
     cursor: pointer;
+
     align-self: flex-end;
+
     margin-top: auto;
+
     padding-top: 12px;
-    transition: 0.3s;
+
+    transition: 0.2s;
 }
 
+/* Efeito do botão */
 .mais:hover {
-    text-decoration: none;
-    transform: scale(1.05);
     color: var(--cor-roxo3);
-}
-
-/* ÁREA DOS DETALHES */
-
-.detalhes {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-top: 35px;
-}
-
-
-.cardDetalhado {
-    grid-column: 2 / 4;
-    background-color: var(--cor-fundo-container);
-    border: 3px solid var(--cor-azul-kah);
-    border-radius: 10px;
-    padding: 22px;
-    min-height: 175px;
-    box-sizing: border-box;
-    font-family: var(--fonte-base1);
-    transition: 0.3s;
-}
-
-.cardDetalhado:hover {
-    transform: scale(1.15);
-    border: 3px solid var(--cor-azul-kah);
-    background-color: var(--cor-card);
-}
-
-.nome {
-    font-size: var(--tamanho-base2);
-    font-family: var(--fonte-base1);
-    font-weight: 500;
-    color: var(--cor-preto);
-    margin-bottom: 10px;
-}
-
-.descricao {
-    font-size: var(--tamanho-pequeno);
-    font-family: var(--fonte-base1);
-    line-height: 1.3;
-    color: var(--cor-preto);
-    margin: 0;
-    margin-bottom: 10px;
-}
-
-.procurar {
-    font-size: var(--tamanho-pequeno);
-    font-family: var(--fonte-base1);
-    line-height: 1.3;
-    color: var(--cor-preto);
-    margin-bottom: 1px;
-}
-
-.formaSuperior {
-    position: absolute;
-    right: -70px;
-    top: 0;
-
-    width: 260px;
-    height: 220px;
-
-    background: linear-gradient(135deg,
-            var(--cor-amarelo),
-            var(--cor-roxo1));
-
-    border-radius: 45% 55% 55% 45%;
-    opacity: .7;
-}
-
-.formaInferior {
-    position: absolute;
-
-    left: -80px;
-    bottom: 40px;
-
-    width: 220px;
-    height: 220px;
-
-    background: linear-gradient(135deg,
-            var(--cor-amarelo),
-            var(--cor-roxo1));
-
-    border-radius: 45%;
-    opacity: .7;
 }
