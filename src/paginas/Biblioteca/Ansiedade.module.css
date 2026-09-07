@@ -21,16 +21,10 @@
     z-index: 2;
 }
 
-/* =========================
-   BOLHAS DECORATIVAS
-========================= */
 
 
 
-
-/* =========================
-   CARD PRINCIPAL
-========================= */
+/* CARD PRINCIPAL */
 
 .card {
     width: 100%;
@@ -38,7 +32,7 @@
 
     background: #faf6f6;
 
-    border: 1px solid #b8b8b8;
+    border: 1px solid var(--ansiedade);
     border-radius: 15px;
 
     padding: 33px 20px;
@@ -52,9 +46,7 @@
 }
 
 
-/* =========================
-   LADO ESQUERDO
-========================= */
+/*ADO ESQUERDO*/
 
 .perguntas {
     padding-left: 0;
@@ -74,7 +66,7 @@
 
     border-radius: 50%;
 
-    background: #929090;
+    background: var(--ansiedade);
 
     display: flex;
     align-items: center;
@@ -92,9 +84,7 @@
 }
 
 
-/* =========================
-   PERGUNTAS
-========================= */
+/*PERGUNTAS*/
 
 .pergunta {
     margin-left: 25px;
@@ -111,7 +101,7 @@
 .botaoResposta {
     border: none;
 
-    background: #929090;
+    background: var(--ansiedade);
 
     color: white;
 
@@ -133,24 +123,20 @@
 }
 
 
-/* =========================
-   DIVISÓRIA
-========================= */
+/* DIVISÓRIA */
 
 .divisoria {
     width: 1px;
     height: 100%;
 
-    background: #9c9c9c;
+    background: var(--ansiedade);
 }
 
 
-/* =========================
-   RESPOSTA
-========================= */
+/* RESPOSTA*/
 
 .resposta {
-    background: #929090;
+    background: var(--ansiedade);
 
     color: white;
 
@@ -182,9 +168,6 @@
 }
 
 
-/* =========================
-   RESPONSIVO
-========================= */
 
 @media (max-width: 1000px) {
 

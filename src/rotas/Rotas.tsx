@@ -7,7 +7,7 @@ import { Profissionais } from '../paginas/Profissionais'
 import { Principal } from '../componentes/layout/Principal'
 import { Sobre } from '../paginas/Sobre'
 import { Ansiedade } from '../paginas/Biblioteca/Ansiedade'
-import { Cadastro } from '../paginas/Cadastro'
+import Cadastro from '../paginas/Cadastro'
 import { Depressao } from '../paginas/Biblioteca/Depressao'
 import { Bullying } from '../paginas/Biblioteca/Bullying'
 import { Futuro } from '../paginas/Biblioteca/Futuro'
@@ -15,6 +15,7 @@ import { Raiva } from '../paginas/Biblioteca/Raiva'
 import { Saude } from '../paginas/Biblioteca/Saude'
 import { Familia } from '../paginas/Biblioteca/Familia'
 import { Drogas } from '../paginas/Biblioteca/Drogas'
+import { Login } from '../paginas/Login'
 
 export function Rotas(){
     return(
@@ -40,7 +41,9 @@ export function Rotas(){
         <Route path="/futuro" element={<Futuro />} />
         <Route path="/ansiedade" element={<Ansiedade />} />
         <Route path="/sobre" element={<Sobre />} />
-    <Route path="/cadastro2" element={<Cadastro />} />
+            <Route path="/login" element={<Login />} />
+
+    <Route path="/cadastro" element={<Cadastro />} />
 
        
 

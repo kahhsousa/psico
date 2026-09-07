@@ -1,6 +1,6 @@
 import { useState } from "react";
 import estilos from "./Depressao.module.css";
-import { FaLink } from "react-icons/fa";
+import { FaBrain } from "react-icons/fa";
 import type { Pergunta } from "../../tipos/Pergunta";
 
 export function Depressao() {
@@ -40,10 +40,10 @@ Também é importante lembrar que cada pessoa lida com a ansiedade de uma maneir
                     <div className={estilos.tituloCategoria}>
 
                         <div className={estilos.iconeCategoria}>
-                            <FaLink />
+                            <FaBrain />
                         </div>
 
-                        <h2>Ansiedade</h2>
+                        <h2>Depressão</h2>
 
                     </div>
 

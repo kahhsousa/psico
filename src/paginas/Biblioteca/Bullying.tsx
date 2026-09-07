@@ -1,6 +1,6 @@
 import { useState } from "react";
 import estilos from "./Bullying.module.css";
-import { FaLink } from "react-icons/fa";
+import { FaUsers } from "react-icons/fa";
 import type { Pergunta } from "../../tipos/Pergunta";
 
 export function Bullying() {
@@ -40,10 +40,10 @@ Também é importante lembrar que cada pessoa lida com a ansiedade de uma maneir
                     <div className={estilos.tituloCategoria}>
 
                         <div className={estilos.iconeCategoria}>
-                            <FaLink />
+                            <FaUsers />
                         </div>
 
-                        <h2>Ansiedade</h2>
+                        <h2>Bullying</h2>
 
                     </div>
 

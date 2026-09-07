@@ -39,7 +39,7 @@ export function Profissionais() {
 
             {/* Cards dos profissionais */}
             <div className={estilos.resumos}>
-                                           {/* Três bolinhas decorativas */}
+                                          
 
                 {profissionais.map((profissional) => (
 
