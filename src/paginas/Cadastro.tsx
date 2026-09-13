@@ -1,169 +1,215 @@
-import { useState } from 'react';
-import estilos from './Cadastro.module.css'
-import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword } from 'firebase/auth';
-import { useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { FcGoogle } from "react-icons/fc";
+import estilos from "./Cadastro.module.css";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  createUserWithEmailAndPassword,
+} from "firebase/auth";
+
+import { Link, useNavigate } from "react-router-dom";
 
 export function Cadastro() {
-    // Initialize Firebase authentication and navigation
-    const auth = getAuth();
-    const navigate = useNavigate();
-    
-    // State variables for managing authentication state, email, password, confirm password, and error messages
-    const [authing, setAuthing] = useState(false);
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
-    const [error, setError] = useState('');
+  // Inicializa o Firebase Authentication
+  const auth = getAuth();
 
-    // Function to handle sign-up with Google
-    const signUpWithGoogle = async () => {
-        setAuthing(true);
-        
-        signInWithPopup(auth, new GoogleAuthProvider())
-            .then(response => {
-                console.log(response.user.uid);
-                navigate('/');
-            })
-            .catch(error => {
-                console.log(error);
-                setAuthing(false);
-            });
-    };
+  // Permite navegar entre as páginas
+  const navigate = useNavigate();
 
-    // Function to handle sign-up with email and password
-    const signUpWithEmail = async () => {
-        // Check if passwords match
-        if (password !== confirmPassword) {
-            setError('Passwords do not match');
-            return;
-        }
+  // Estados utilizados no formulário
+  const [authing, setAuthing] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [error, setError] = useState("");
 
-        setAuthing(true);
-        setError('');
+  // Cadastro utilizando uma conta Google
+  const signUpWithGoogle = async () => {
+    setError("");
+    setAuthing(true);
 
-        createUserWithEmailAndPassword(auth, email, password)
-            .then(response => {
-                console.log(response.user.uid);
-                navigate('/');
-            })
-            .catch(error => {
-                console.log(error);
-                setError(error.message);
-                setAuthing(false);
-            });
-    };
+    try {
+      const response = await signInWithPopup(
+        auth,
+        new GoogleAuthProvider()
+      );
 
-    return (
-        <div className={estilos.container}>
+      console.log(response.user.uid);
 
-            {/* Lado esquerdo */}
-            <div className={estilos.left}></div>
+      navigate("/");
+    } catch (error: any) {
+      console.log(error);
 
-            {/* Lado direito */}
-            <div className={estilos.right}>
+      setError(
+        "Não foi possível realizar o cadastro com o Google."
+      );
+    } finally {
+      setAuthing(false);
+    }
+  };
 
-                <div className={estilos.formContainer}>
+  // Cadastro utilizando e-mail e senha
+  const signUpWithEmail = async () => {
+    setError("");
 
-                    {/* Cabeçalho */}
-                    <div className={estilos.header}>
+    // Verifica se todos os campos foram preenchidos
+    if (
+      email.trim() === "" ||
+      password.trim() === "" ||
+      confirmPassword.trim() === ""
+    ) {
+      setError("Preencha todos os campos.");
+      return;
+    }
 
-                        <h3 className={estilos.titulo}>
-                            Cadastro
-                        </h3>
+    // Verifica o tamanho mínimo da senha
+    if (password.length < 6) {
+      setError("A senha deve possuir pelo menos 6 caracteres.");
+      return;
+    }
 
-                        <p className={estilos.subtitulo}>
-                            Welcome! Please enter your information below to begin.
-                        </p>
+    // Verifica se as senhas são iguais
+    if (password !== confirmPassword) {
+      setError("As senhas não coincidem.");
+      return;
+    }
 
-                    </div>
+    setAuthing(true);
 
-                    {/* Campos */}
-                    <div className={estilos.inputGroup}>
+    try {
+      const response = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
 
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            className={estilos.input}
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                        />
+      console.log(response.user.uid);
 
-                        <input
-                            type="password"
-                            placeholder="Senha"
-                            className={estilos.input}
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                        />
+      navigate("/");
+    } catch (error: any) {
+      console.log(error);
 
-                        <input
-                            type="password"
-                            placeholder="Confirmar"
-                            className={estilos.input}
-                            value={confirmPassword}
-                            onChange={(e) => setConfirmPassword(e.target.value)}
-                        />
+      switch (error.code) {
+        case "auth/email-already-in-use":
+          setError("Este e-mail já está cadastrado.");
+          break;
 
-                    </div>
+        case "auth/invalid-email":
+          setError("E-mail inválido.");
+          break;
 
-                    {/* Erro */}
-                    {error && (
-                        <div className={estilos.erro}>
-                            {error}
-                        </div>
-                    )}
+        case "auth/weak-password":
+          setError("A senha é muito fraca.");
+          break;
 
-                    {/* Botão cadastro */}
-                    <div className={estilos.buttonContainer}>
+        default:
+          setError("Erro ao realizar o cadastro.");
+      }
+    } finally {
+      setAuthing(false);
+    }
+  };
 
-                        <button
-                            className={estilos.botaoCadastro}
-                            onClick={signUpWithEmail}
-                            disabled={authing}
-                        >
-                            Cadastrar
-                        </button>
+  return (
+    <div className={estilos.container}>
+      <div className={estilos.formContainer}>
 
-                    </div>
+        {/* Cabeçalho */}
+        <div className={estilos.header}>
+          <h3 className={estilos.titulo}>
+            Cadastro
+          </h3>
 
-                    {/* Divisor */}
-                    <div className={estilos.divisor}>
-
-                        <div className={estilos.linha}></div>
-
-                        <p className={estilos.textoDivisor}>
-                            OR
-                        </p>
-
-                    </div>
-
-                    {/* Google */}
-                    <button
-                        className={estilos.botaoGoogle}
-                        onClick={signUpWithGoogle}
-                        disabled={authing}
-                    >
-                        Login com Google
-                    </button>
-
-                </div>
-
-                {/* Login */}
-                <div className={estilos.footer}>
-
-                    <p>
-                        Já possui conta?
-                        <span className={estilos.link}>
-                            <a href="/login">
-                                Login
-                            </a>
-                        </span>
-                    </p>
-
-                </div>
-
-            </div>
-
+          <p className={estilos.subtitulo}>
+            Faça seu cadastro
+          </p>
         </div>
-    )
+
+        {/* Campos do formulário */}
+        <div className={estilos.formulario}>
+          <input
+            type="email"
+            placeholder="Email"
+            className={estilos.input}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <input
+            type="password"
+            placeholder="Senha"
+            className={estilos.input}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          <input
+            type="password"
+            placeholder="Confirmar senha"
+            className={estilos.input}
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+          />
+
+          {/* Exibe a mensagem de erro, quando houver */}
+          {error && (
+            <div className={estilos.mensagem}>
+              {error}
+            </div>
+          )}
+
+          {/* Botão de cadastro */}
+          <div className={estilos.buttonContainer}>
+            <button
+              className={estilos.botaoCadastro}
+              onClick={signUpWithEmail}
+              disabled={authing}
+            >
+              {authing ? "Cadastrando..." : "Cadastrar"}
+            </button>
+          </div>
+        </div>
+
+        {/* Divisor entre as opções de cadastro */}
+        <div className={estilos.divisor}>
+          <div className={estilos.linha}></div>
+
+          <p className={estilos.textoDivisor}>
+            OU
+          </p>
+        </div>
+
+        {/* Cadastro utilizando o Google */}
+        <button
+          className={estilos.botaoGoogle}
+          onClick={signUpWithGoogle}
+          disabled={authing}
+        >
+          <FcGoogle />
+
+          {authing
+            ? "Cadastrando..."
+            : "Cadastrar com Google"}
+        </button>
+
+        {/* Link para a página de login */}
+        <div className={estilos.footer}>
+          <p>
+            Já possui conta?
+
+            <Link
+              to="/login2"
+              className={estilos.link}
+            >
+              Login
+            </Link>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  );
 }
+
