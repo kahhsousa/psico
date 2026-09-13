@@ -1,8 +1,6 @@
 .container {
     width: 100%;
-    min-height: calc(100vh - 280px);
 
-    background-color: var(--cor-fundo-container);
 
     position: relative;
     overflow: hidden;

@@ -3,7 +3,7 @@
   padding: 40px;
 }
 
-.titulo {
+.titulo1 {
   font-family: var(--fonte-base);
   font-size: 35px;
   font-weight: bold;
@@ -44,7 +44,7 @@
 
     color: var(--cor-preto);
 
-    font-family: var(--fonte-base1);
+    font-family: var(--fonte-base);
 
     font-size:17px;
 
