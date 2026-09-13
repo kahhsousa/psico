@@ -16,6 +16,7 @@ import { Saude } from '../paginas/Biblioteca/Saude'
 import { Familia } from '../paginas/Biblioteca/Familia'
 import { Drogas } from '../paginas/Biblioteca/Drogas'
 import { Login } from '../paginas/Login'
+import { Definicoes } from '../paginas/Definicoes'
 
 export function Rotas(){
     return(
@@ -41,7 +42,9 @@ export function Rotas(){
         <Route path="/futuro" element={<Futuro />} />
         <Route path="/ansiedade" element={<Ansiedade />} />
         <Route path="/sobre" element={<Sobre />} />
-            <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/definicoes" element={<Definicoes/>} />
+
 
     <Route path="/cadastro" element={<Cadastro />} />
 

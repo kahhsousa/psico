@@ -104,6 +104,51 @@
     transform: translateY(-2px);
     box-shadow: 0 6px 15px rgba(0, 0, 0, .2);
 }
+/* Container da Biblioteca e do submenu */
+.submenuContainer {
+    position: relative;
+}
+
+/* Submenu */
+.submenu {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    min-width: 220px;
+
+    padding: 10px;
+
+    background-color: var(--menu-rodape);
+
+    border-radius: 10px;
+
+
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Mostra o submenu ao passar o mouse */
+.submenuContainer:hover .submenu {
+    display: flex;
+}
+
+/* Links do submenu */
+.submenu a {
+    padding: 10px 12px;
+
+    color: var(--cor-branco);
+    text-decoration: none;
+
+    border-radius: 6px;
+}
+
+/* Efeito ao passar o mouse */
+.submenu a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
 /* Responsividade */
 @media (max-width: 1000px) {
 
