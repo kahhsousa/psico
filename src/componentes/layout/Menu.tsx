@@ -32,6 +32,14 @@ export function Menu() {
             rota: '/sobre',
             rotulo: 'Sobre'
         },
+ {
+            rota: '/login',
+            rotulo: 'Login'
+        },
+ {
+            rota: '/cadastro',
+            rotulo: 'Cadastro'
+        }
 
 
         
